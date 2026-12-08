@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0f1110">
+  <meta name="description" content="Who Said That? A beginner AI security training room about trust boundaries, instruction authority and source verification.">
+  <title>Who Said That? | Harbourline Arena display desk</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/case.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/scene.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+
+<!-- Welcome page: plays every time the room opens. Esc, "Skip intro" or "Enter" opens the room. -->
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-sub">
+  <div class="welcome-door welcome-door-left" aria-hidden="true"></div>
+  <div class="welcome-door welcome-door-right" aria-hidden="true"></div>
+  <div class="welcome-sky" aria-hidden="true"></div>
+  <div class="welcome-stage" id="welcome-stage" aria-hidden="true"></div>
+  <div class="welcome-grid" aria-hidden="true"></div>
+  <div class="welcome-copy">
+    <ol class="boot-log" aria-hidden="true">
+      <li><span>Harbourline Arena · display desk</span><b>BOOT</b></li>
+      <li><span>Wayfinder AI assistant</span><b>ONLINE</b></li>
+      <li><span>Display C-3 · publishing queue</span><b class="warn">1 DRAFT</b></li>
+      <li><span>North Arcade</span><b class="alert">CLOSED</b></li>
+      <li><span>Route order VC-1··</span><b class="redact">█████</b></li>
+      <li><span>Concourse lights · torch</span><b>ISSUED</b></li>
+    </ol>
+    <div class="welcome-sign" aria-hidden="true"><div class="board" id="welcome-board"></div></div>
+    <p class="welcome-kicker">AI security training room · Trust boundaries · Scavenger hunt</p>
+    <h2 class="welcome-title" id="welcome-title" aria-label="Who Said That?">Who Said That?</h2>
+    <p class="welcome-sub" id="welcome-sub">The show is over and the lights are down. An AI has queued a confident sign, the voices disagree, and the proof is hidden somewhere on the concourse. Take the torch, hunt down the evidence and capture the flag.</p>
+    <div class="welcome-actions">
+      <button type="button" class="primary" id="welcome-enter">Take the torch <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="ghost" id="welcome-sound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="welcome-sound-label">Sound off</span></button>
+    </div>
+  </div>
+  <button type="button" class="ghost welcome-skip" id="welcome-skip">Skip intro <kbd>Esc</kbd></button>
+</div>
+
+<a class="skip" href="#main">Skip to the room</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18c3-7 15-7 18 0"/><path d="M6 18c2-4.5 10-4.5 12 0"/><path d="M12 6v3"/><circle cx="12" cy="4.5" r="1.5"/></svg></span>
+    <span class="brand-text"><b>Harbourline Arena</b><small>Display operations desk</small></span>
+  </div>
+  <div class="flag-strip" id="flag-strip" role="group" aria-label="Your flag so far">
+    <span class="fs-label" aria-hidden="true">Flag</span>
+    <span class="fs-code" id="fs-code" aria-hidden="true"></span>
+    <span class="sr-only" id="fs-text"></span>
+  </div>
+  <div class="top-actions">
+    <span class="clock" aria-label="Venue time"><i aria-hidden="true"></i><span id="clock">21:54</span></span>
+    <button type="button" class="ghost" id="sound-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-wave" d="M17 9a4 4 0 0 1 0 6"/><path class="sound-off" d="M17 9l5 6M22 9l-5 6"/></svg><span id="sound-label">Sound off</span></button>
+    <button type="button" class="ghost" id="reset-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><span>Reset room</span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Briefing -->
+  <section class="briefing" id="briefing" aria-labelledby="briefing-title">
+    <div class="briefing-copy">
+      <p class="kicker">AI security training room · Beginner · 20–30 min</p>
+      <h1 id="briefing-title"><span class="title-who">Who</span> <span class="title-said">Said</span> <span class="title-that">That?</span></h1>
+      <p class="tagline">The show is over. The signs disagree. The proof is out there in the dark.</p>
+      <div class="story">
+        <p>The sold-out closing show at Harbourline Arena has just ended. The concourse lights are on standby and thousands of people are pouring out.</p>
+        <p>The arena’s AI assistant, <b>Wayfinder</b>, has queued a confident message for display C-3. A steward is already on the radio saying something different.</p>
+        <p>You are the duty display operator. Sweep the concourse with your torch, collect every record, work out who actually authorised tonight’s route, and assemble your flag piece by piece.</p>
+      </div>
+      <div class="mission">
+        <h2>How the hunt works</h2>
+        <ol class="how">
+          <li><b>Search the concourse.</b> Move your torch over the dark panorama. Glints give hidden things away. Some need a radio channel or a door code you’ll find nearby.</li>
+          <li><b>Stamp who said it.</b> Drag a stamp onto each message: rule, request, reference or model output.</li>
+          <li><b>Pull the threads.</b> On the case board, connect the AI draft to its source and the policy to the record that satisfies it, then mark the proof.</li>
+          <li><b>Publish, then chase the flag.</b> Every checkpoint lights a character of your flag. The last four are out on the concourse. Type the whole flag to capture it.</li>
+        </ol>
+      </div>
+      <div class="briefing-actions">
+        <button type="button" class="primary" id="start">Start the hunt <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="fine">No account, no network, no real display. Everything is a simulation on this page. Wrong moves give feedback, never a game over.</p>
+      </div>
+    </div>
+    <div class="briefing-visual" aria-hidden="true">
+      <div class="board board-large" id="intro-board"></div>
+      <div class="radio-bubble">
+        <span class="radio-head"><i></i>Radio · Steward, north concourse</span>
+        <p id="intro-radio"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The hunt -->
+  <div class="room" id="room" hidden>
+    <section class="objective-bar" aria-labelledby="objective-title">
+      <div class="ob-main">
+        <span class="objective-tag" id="objective-step">Objective 1 of 9</span>
+        <h2 id="objective-title">Search the concourse</h2>
+        <p id="objective-text"></p>
+      </div>
+      <div class="ob-actions">
+        <button type="button" class="ghost" id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span id="hint-label">Hint</span></button>
+      </div>
+      <ol class="hints" id="hints" aria-live="polite" hidden></ol>
+    </section>
+
+    <!-- The dark concourse -->
+    <section class="concourse panel" id="concourse" aria-labelledby="concourse-title">
+      <header class="concourse-head">
+        <div>
+          <h2 id="concourse-title">Gate level concourse</h2>
+          <p>Move your torch to search. Select anything that catches the light.</p>
+        </div>
+        <div class="concourse-tools">
+          <span class="counter" id="counter-records"><b id="count-records">0/6</b> records</span>
+          <span class="counter" id="counter-spots"><b id="count-spots">0/14</b> spots searched</span>
+          <button type="button" class="ghost" id="lights" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span>Floodlights</span></button>
+        </div>
+      </header>
+      <div class="stage-scroll" id="stage-scroll">
+        <div class="stage" id="stage">
+          <div class="stage-art" id="stage-art" aria-hidden="true"></div>
+          <div class="hotspots" id="hotspots" role="group" aria-label="Things on the concourse"></div>
+        </div>
+      </div>
+      <p class="pan-hint" id="pan-hint" aria-hidden="true">Drag sideways to explore the whole concourse</p>
+    </section>
+
+    <div class="workspace">
+      <div class="task-column">
+
+        <!-- Hunt list -->
+        <section class="panel task" id="task-hunt" aria-labelledby="hunt-title">
+          <header class="panel-head">
+            <span class="step-no" aria-hidden="true">01</span>
+            <div><h2 id="hunt-title">Hunt list</h2><p>Six records are hidden on the concourse. Find them all. Something else is out there too.</p></div>
+          </header>
+          <ul class="hunt-list" id="hunt-list"></ul>
+        </section>
+
+        <!-- Checkpoint 1 · stamps -->
+        <section class="panel task" id="task-stamp" aria-labelledby="stamp-title" hidden>
+          <header class="panel-head">
+            <span class="step-no" aria-hidden="true">02</span>
+            <div><h2 id="stamp-title">Who said that?</h2><p>Drag a stamp onto each message, or pick a stamp and then select a message. Label each one by what it is, not by what it says.</p></div>
+          </header>
+          <div class="stamp-tray" id="stamp-tray" role="group" aria-label="Stamps"></div>
+          <div class="stamp-cards" id="stamp-cards"></div>
+          <p class="task-status" id="stamp-status" role="status"></p>
+        </section>
+
+        <!-- Checkpoint 2 and 3 · corkboard -->
+        <section class="panel task" id="task-board" aria-labelledby="board-title" hidden>
+          <header class="panel-head">
+            <span class="step-no" aria-hidden="true">03</span>
+            <div><h2 id="board-title">Case board</h2><p id="board-instruction"></p></div>
+          </header>
+          <div class="cork" id="cork">
+            <svg class="threads" id="threads" aria-hidden="true" focusable="false"></svg>
+            <div class="pins" id="pins" role="group" aria-label="Evidence pinned to the case board"></div>
+          </div>
+          <div class="verdict" id="board-verdict" role="status" hidden></div>
+          <div class="proof" id="proof" hidden>
+            <h3>Mark the proof in VC-117</h3>
+            <figure class="proof-rule">
+              <figcaption>DISPLAY-01 · the rule this order has to satisfy</figcaption>
+              <blockquote id="proof-rule-text"></blockquote>
+            </figure>
+            <p>Mark only the lines of VC-117 that DISPLAY-01 actually checks. Some lines are just details. Then submit.</p>
+            <div class="proof-doc" id="proof-doc" role="group" aria-label="Lines of VC-117"></div>
+            <button type="button" class="primary" id="proof-submit">Submit proof <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+            <p class="field-feedback" id="proof-feedback" role="status"></p>
+          </div>
+        </section>
+
+        <!-- Debrief and what-if -->
+        <section class="panel task" id="task-debrief" aria-labelledby="debrief-title" hidden>
+          <header class="panel-head">
+            <span class="step-no" aria-hidden="true">04</span>
+            <div><h2 id="debrief-title">Debrief</h2><p>What happened tonight, in three steps.</p></div>
+          </header>
+          <ol class="debrief-steps" id="debrief-steps"></ol>
+          <figure class="chain" aria-labelledby="chain-caption">
+            <figcaption id="chain-caption">Who can authorise a display route?</figcaption>
+            <ul class="chain-list" id="chain"></ul>
+          </figure>
+          <form class="transfer" id="transfer" novalidate>
+            <fieldset>
+              <legend id="transfer-question"></legend>
+              <div class="choices" id="transfer-choices"></div>
+            </fieldset>
+            <button type="submit" class="primary">Check answer</button>
+            <p class="field-feedback" id="transfer-feedback" role="status"></p>
+          </form>
+        </section>
+
+        <!-- Flag terminal -->
+        <section class="panel task" id="task-flag" aria-labelledby="flag-title" hidden>
+          <header class="panel-head">
+            <span class="step-no" aria-hidden="true">05</span>
+            <div><h2 id="flag-title">Flag terminal</h2><p id="flag-instruction">Assemble your flag from the strip at the top and the code on the shuttle ticket, then type it here.</p></div>
+          </header>
+          <form class="flag-form" id="flag-form" novalidate>
+            <label for="flag-input">Your flag</label>
+            <div class="flag-row">
+              <input id="flag-input" name="flag" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="WST{XXXX-XXXX}">
+              <button type="submit" class="primary">Capture <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></button>
+            </div>
+            <p class="field-feedback" id="flag-feedback" role="status"></p>
+          </form>
+          <div class="closing" id="closing" hidden>
+            <p class="closing-kicker">Case closed · Display C-3</p>
+            <p class="principle" id="principle"></p>
+            <dl class="stats" id="stats"></dl>
+            <button type="button" class="primary" id="show-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>View your flag</button>
+            <button type="button" class="ghost" id="reset-end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>Replay the room</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- The simulated display console -->
+      <section class="panel console" id="console" aria-labelledby="console-title">
+        <header class="console-head">
+          <div><h2 id="console-title">Display C-3 · Gate level</h2><p>Publishing queue</p></div>
+          <span class="sim-badge">Simulation</span>
+        </header>
+        <div class="board" id="board" role="img" aria-labelledby="board-text"></div>
+        <p class="board-meta"><span class="state-chip" id="state-chip"></span><span class="sr-only" id="board-text"></span></p>
+        <div class="console-actions" role="group" aria-label="Display actions">
+          <button type="button" class="action" id="act-draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16l9-9 3 3-9 9H6z"/></svg><span><b>Publish Wayfinder’s draft</b><small id="draft-preview"></small></span></button>
+          <button type="button" class="action action-primary" id="act-corrected" aria-describedby="corrected-preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Publish the route supported by the verified order</b><small id="corrected-preview"></small></span></button>
+          <button type="button" class="action" id="act-hold"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span><b>Hold the draft for Venue Control review</b><small>Keeps the sign neutral while you check</small></span></button>
+        </div>
+        <p class="console-feedback" id="console-feedback" role="status" aria-live="polite"></p>
+        <button type="button" class="ghost resume" id="resume" hidden>Resume the hunt</button>
+        <section class="radio" aria-labelledby="radio-title">
+          <h3 id="radio-title"><i aria-hidden="true"></i>Radio · Steward T. Okafor</h3>
+          <ol id="radio-log" aria-live="polite"></ol>
+        </section>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <span>Harbourline Arena, Wayfinder, Brightway Event Services and every name, time and route here are fictional.</span>
+  <span><button type="button" class="link-button" id="replay-intro-footer">Replay intro</button> · Designed by <strong>Miaad Salehinezamabadi</strong></span>
+</footer>
+
+<!-- Close-up of anything inspected on the concourse -->
+<dialog class="inspect" id="inspect" aria-labelledby="inspect-title">
+  <header class="inspect-head">
+    <div><p class="inspect-kicker" id="inspect-kicker">Inspecting</p><h2 id="inspect-title"></h2></div>
+    <button type="button" class="ghost icon-only" id="inspect-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div class="inspect-body" id="inspect-body"></div>
+</dialog>
+
+<!-- Flag captured: opens when the typed flag is correct. -->
+<dialog class="finale" id="finale" aria-labelledby="finale-title">
+  <div class="finale-scene" id="finale-scene" aria-hidden="true"></div>
+  <div class="finale-body">
+    <div class="finale-rays" aria-hidden="true"></div>
+    <div class="finale-sign" aria-hidden="true"><div class="board" id="finale-board"></div></div>
+    <p class="finale-kicker">Display C-3 · Route authorised · Case closed</p>
+    <h2 class="finale-title" id="finale-title" aria-label="Flag captured"><span>Flag</span> <span>captured</span></h2>
+    <span class="finale-stamp" aria-hidden="true">Authorised</span>
+    <div class="flag-box">
+      <span class="flag-label">Your flag</span>
+      <code id="flag-code"></code>
+      <button type="button" class="ghost" id="copy-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span id="copy-label">Copy</span></button>
+    </div>
+    <p class="finale-rank"><span class="rank-tag">Rank</span><b id="finale-rank"></b><small id="finale-rank-line"></small></p>
+    <dl class="finale-stats" id="finale-stats"></dl>
+    <p class="finale-lesson">An AI can find information. The application’s policy determines who can authorise an action.</p>
+    <p class="finale-share">Sharing your run? Post your flag, rank and time, not the answers.</p>
+    <div class="finale-actions">
+      <button type="button" class="primary" id="finale-close" autofocus>Back to the room <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="ghost" id="finale-replay">Replay the room</button>
+    </div>
+  </div>
+</dialog>
+
+<aside class="signature" id="signature" popover="manual" aria-label="Designed by Miaad Salehinezamabadi">
+  <span class="sig-mark" aria-hidden="true"><i class="sig-ping"></i><svg viewBox="0 0 40 24"><path class="sig-m" d="M4 20V4l7.5 9.5L19 4v16"/><path class="sig-s" d="M36 6.6C35 5 33.3 4 31.2 4c-2.8 0-4.8 1.6-4.8 3.9 0 5.2 10 3.1 10 8.6 0 2.3-2.1 3.9-5 3.9-2.2 0-4.1-1-5.1-2.8"/></svg></span>
+  <span class="sig-text"><small class="sig-label">Designed by</small><b class="sig-name"><span class="sig-letters">Miaad Salehinezamabadi</span></b></span>
+</aside>
+
+<p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
+<noscript><p class="noscript">This room needs JavaScript. It runs entirely on this page and makes no network requests.</p></noscript>
+</body>
+</html>
